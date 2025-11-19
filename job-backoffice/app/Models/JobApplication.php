@@ -12,6 +12,8 @@ class JobApplication extends Model
 {
     use HasFactory, HasUuids, SoftDeletes;
 
+    public const array STATUS = ['pending', 'accepted', 'rejected'];
+
     protected $keyType = 'string';
 
     public $incrementing = false;

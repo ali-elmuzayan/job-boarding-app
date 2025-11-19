@@ -16,13 +16,13 @@ class Resume extends Model
     public $incrementing = false;
 
     protected $fillable = [
-        'file_name', 
-        'file_url',
+        'name', 
+        'url',
         'contact_details',
         'summary',
         'education',
         'skills',
-        'Experience',
+        'experience',
         'user_id',
     ];
 

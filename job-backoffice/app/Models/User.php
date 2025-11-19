@@ -18,6 +18,8 @@ class User extends Authenticatable
     
     protected $keyType = 'string';
 
+    public const array ROLES = ['user', 'owner', 'admin'];
+
     public $incrementing = false;
 
     protected $fillable = [
