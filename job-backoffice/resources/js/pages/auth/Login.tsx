@@ -10,52 +10,95 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import AuthLayout from "@/layouts/AuthLayout";
+
 export default function Login() {
+    const handleTogglePassword = () => {};
     return (
         <AuthLayout>
             <Card className="max-w-3xl mx-auto ">
                 <CardHeader>
                     <CardTitle>Login to your account</CardTitle>
                 </CardHeader>
+
                 <Form method="post" action="/admin/login" className="space-y-4">
-                    <CardContent>
-                        <div>
-                            <Label
-                                htmlFor="email"
-                                className="block mb-1 font-medium"
-                            >
-                                Email
-                            </Label>
-                            <Input
-                                id="email"
-                                name="email"
-                                type="email"
-                                required
-                            />
-                        </div>
-                        <div>
-                            <Label
-                                htmlFor="password"
-                                className="block mb-1 font-medium"
-                            >
-                                Password
-                            </Label>
-                            <Input
-                                id="password"
-                                name="password"
-                                type="password"
-                                required
-                            />
-                        </div>
-                    </CardContent>
-                    <CardFooter className="flex flex-col gap-2">
-                        <Button type="submit" className="w-full">
-                            Login
-                        </Button>
-                        <Button variant="outline" className="w-full">
-                            Login with Google
-                        </Button>
-                    </CardFooter>
+                    {({ errors }) => (
+                        <>
+                            <CardContent className="space-y-4">
+                                <div className="space-y-1">
+                                    <Label htmlFor="email">Email</Label>
+                                    <Input
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        required
+                                    />
+
+                                    {errors.email && (
+                                        <div className="text-sm text-red-500">
+                                            {errors.email}
+                                        </div>
+                                    )}
+                                </div>
+
+                                <div className="space-y-1">
+                                    <Label htmlFor="password">Password</Label>
+                                    <Input
+                                        id="password"
+                                        name="password"
+                                        type="password"
+                                        required
+                                    />
+                                    <button onClick={handleTogglePassword}>
+                                        {/* Eye Opened  */}
+                                        <svg
+                                            width="800px"
+                                            height="800px"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                            <path
+                                                d="M3 14C3 9.02944 7.02944 5 12 5C16.9706 5 21 9.02944 21 14M17 14C17 16.7614 14.7614 19 12 19C9.23858 19 7 16.7614 7 14C7 11.2386 9.23858 9 12 9C14.7614 9 17 11.2386 17 14Z"
+                                                stroke="#000000"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            />
+                                        </svg>
+
+                                        {/* Eye closed */}
+                                        <svg
+                                            width="800px"
+                                            height="800px"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                            <path
+                                                d="M9.60997 9.60714C8.05503 10.4549 7 12.1043 7 14C7 16.7614 9.23858 19 12 19C13.8966 19 15.5466 17.944 16.3941 16.3878M21 14C21 9.02944 16.9706 5 12 5C11.5582 5 11.1238 5.03184 10.699 5.09334M3 14C3 11.0069 4.46104 8.35513 6.70883 6.71886M3 3L21 21"
+                                                stroke="#000000"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            />
+                                        </svg>
+                                    </button>
+                                    {errors.password && (
+                                        <div>{errors.password}</div>
+                                    )}
+                                </div>
+                            </CardContent>
+
+                            <CardFooter className="flex flex-col gap-2">
+                                <Button type="submit" className="w-full">
+                                    Login
+                                </Button>
+                                <Button variant="outline" className="w-full">
+                                    Login with Google
+                                </Button>
+                            </CardFooter>
+                        </>
+                    )}
                 </Form>
             </Card>
         </AuthLayout>

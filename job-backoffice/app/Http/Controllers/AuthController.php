@@ -19,7 +19,6 @@ class AuthController extends Controller
 
     public function store(LoginRequest $request): RedirectResponse
     {
-        dd($request->all()); 
         $request->authenticate();
         $request->session()->regenerate();
 
@@ -35,5 +34,9 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
          
         return to_route('admin.login');
+    }
+
+    public function dashboard() {
+        return Inertia::render('dashboard/Index'); 
     }
 }
