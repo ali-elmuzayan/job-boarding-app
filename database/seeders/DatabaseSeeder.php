@@ -15,18 +15,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // seed the root admin & default users if there
-        $this->call(
-            UserSeeder::class);
+        // User::factory(10)->create();
 
-        // Create Job Categories
-        
-        // Create Some Companies & user with role owner as company owner 
-
-        // create some vacancies for those companies
-
-        // create some applications for those vacancies with teh demo resumes 
-
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+        ]);
     }
-
 }
