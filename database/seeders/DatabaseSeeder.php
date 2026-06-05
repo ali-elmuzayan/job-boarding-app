@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Job;
 use App\Models\User;
+use App\Models\Company;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -16,13 +17,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::factory()->create([
+            'name' => 'Admin',
+            'email' => 'admin@example.com',
+            'role' => 'admin',
+        ]);
+
+        $this->call([
+            CategorySeeder::class,
+        ]);
+
+        Company::factory()->count(10)->create();
 
 
-        Job::factory(100)->create(); 
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // TODO: create Job Vacancies 
+        // TODO: create applications 
+        // TODO: create resumes 
+
     }
 }
