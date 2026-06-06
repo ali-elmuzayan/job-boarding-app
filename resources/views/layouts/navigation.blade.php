@@ -18,18 +18,29 @@
 
         <div class="hidden items-center gap-3 md:flex">
             <x-dark-mode-toggle />
-            <a
-                href="{{ route('login') }}"
-                class="rounded-lg px-4 py-2 text-sm text-gray-700 transition hover:text-gray-900 dark:text-white/80 dark:hover:text-white"
+            @auth
+            <a href="{{ route('explore.index') }}"                 class="flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-rose-500 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:from-indigo-600 hover:to-rose-600 hover:shadow-md"
             >
-                Log in
+            {{-- explore icon  --}}
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+                Explore
             </a>
-            <a
+            @else
+                <a
+                    href="{{ route('login') }}"
+                    class="rounded-lg px-4 py-2 text-sm text-gray-700 transition hover:text-gray-900 dark:text-white/80 dark:hover:text-white"
+                >
+                    Log in
+                </a>
+                <a
                 href="{{ route('register') }}"
                 class="rounded-lg bg-gradient-to-r from-indigo-500 to-rose-500 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:from-indigo-600 hover:to-rose-600 hover:shadow-md"
-            >
+                >
                 Get Started
-            </a>
+             </a>
+            @endauth
         </div>
 
         <div class="flex items-center gap-2 md:hidden">
