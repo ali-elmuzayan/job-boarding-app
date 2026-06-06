@@ -1,8 +1,7 @@
 <?php
 
-use App\Http\Controllers\JobController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('jobs.index'));
+Route::get('/', fn () => redirect()->route('login'));
 
-Route::resource('jobs', JobController::class);
+Route::get('/login', fn() => view('auth.login'))->name('login');
