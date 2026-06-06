@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div class="sm:col-span-2 lg:col-span-1">
-                <a href="{{ route('landing') }}" class="flex items-center gap-2">
+                <a href="{{ route('landing.index') }}" class="flex items-center gap-2">
                     <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-rose-500 text-sm font-bold text-white">
                         JB
                     </span>

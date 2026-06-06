@@ -1,7 +1,7 @@
 <x-auth-layout>
     {{-- Heading --}}
     <div class="mb-8 text-center">
-        <a href="{{ route('landing') }}" class="block">
+        <a href="{{ route('landing.index') }}" class="block">
         <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-500 text-white shadow-lg shadow-gray-600/30">
             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round"
