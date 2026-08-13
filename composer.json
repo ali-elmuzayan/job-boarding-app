@@ -11,11 +11,13 @@
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.8",
+        "laravel/socialite": "^5.29",
         "laravel/telescope": "^5.20",
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.3"
     },
     "require-dev": {
+        "albertoarena/laravel-truss": "^1.8",
         "fakerphp/faker": "^1.23",
         "laravel/boost": "^2.2",
         "laravel/pail": "^1.2.5",

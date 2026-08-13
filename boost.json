@@ -7,6 +7,7 @@
     "guidelines": true,
     "skills": [
         "laravel-best-practices",
+        "socialite-development",
         "livewire-development",
         "pest-testing",
         "tailwindcss-development"

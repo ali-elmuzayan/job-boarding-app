@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\AuthenticatedGoogleController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
 
@@ -14,3 +15,10 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name
 
 Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
 Route::post('/register', [RegisteredUserController::class, 'store'])->name('register.store');
+
+
+/**
+ * Google Auth Routes: 
+ */
+Route::get('/auth/google/redirect', [AuthenticatedGoogleController::class, 'redirectToGoogle'])->name('auth.google');
+Route::get('/auth/google/callback', [AuthenticatedGoogleController::class, 'handleGoogleCallback'])->name('auth.google.callback');
