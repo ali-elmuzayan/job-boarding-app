@@ -14,6 +14,7 @@ class RegisteredUserController extends Controller
 
     public function store(RegisterRequest $request)
     {
-        return redirect()->route('login');
+        dd($request->all());
+
     }
 }
