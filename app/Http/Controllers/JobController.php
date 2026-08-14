@@ -13,7 +13,7 @@ class JobController extends Controller
     public function index()
     {
         return view('job.index', [
-            'jobs' => Job::orderBy('id','desc')->paginate(15),
+            'jobs' => Job::orderBy('id', 'desc')->paginate(15),
         ]);
     }
 
