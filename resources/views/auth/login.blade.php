@@ -16,6 +16,10 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
+    <x-google-auth-button class="mb-4" />
+    {{--  horizontal line  --}}
+
+
     <form method="POST" class="space-y-5">
         @csrf
 
@@ -70,14 +74,9 @@
     {{-- Sign up link --}}
     <p class="mt-8 text-center text-sm text-gray-500">
         {{ __("Don't have an account?") }}
-        @if (Route::has('register'))
             <a href="{{ route('register') }}" class="font-semibold text-indigo-600 transition hover:text-indigo-500">
                 {{ __('Create one') }}
             </a>
-        @else
-            <a href="#" class="font-semibold text-indigo-600 transition hover:text-indigo-500">
-                {{ __('Create one') }}
-            </a>
-        @endif
+
     </p>
 </x-auth-layout>
