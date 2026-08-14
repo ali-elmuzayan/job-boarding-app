@@ -20,12 +20,12 @@ return new class extends Migration
             $table->enum('type', ['full-time', 'part-time', 'contract', 'hybrid', 'remote'])->default('full-time');
             $table->softDeletes();
             $table->timestamps();
-            
+
             // Foreign key constraint
             $table->foreignUuid('company_id')->constrained('companies')->restrictOnDelete();
             $table->foreignUuid('category_id')->constrained('categories')->restrictOnDelete();
 
-            // index 
+            // index
             $table->index(['category_id', 'deleted_at']);
             $table->index(['company_id', 'deleted_at']);
             $table->index('type');

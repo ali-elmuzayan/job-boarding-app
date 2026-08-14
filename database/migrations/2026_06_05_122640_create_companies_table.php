@@ -23,8 +23,8 @@ return new class extends Migration
             // Foreign key constraint
             $table->foreignUuid('owner_id')->constrained('users')->restrictOnDelete();
 
-            // index 
-            $table->index('owner_id'); 
+            // index
+            $table->index('owner_id');
         });
     }
 

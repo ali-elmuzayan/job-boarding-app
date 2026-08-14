@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Category;
+use Illuminate\Database\Seeder;
 
 class CategorySeeder extends Seeder
 {
@@ -15,26 +14,26 @@ class CategorySeeder extends Seeder
     {
         Category::create([
             'name' => 'Backend Developer',
-        ]);        
+        ]);
         Category::create([
             'name' => 'Frontend Developer',
-        ]);        
+        ]);
         Category::create([
             'name' => 'Full Stack Developer',
-        ]);        
-        
+        ]);
+
         Category::create([
             'name' => 'DevOps Engineer',
         ]);
-        
+
         Category::create([
             'name' => 'Mobile Development',
         ]);
-        
+
         Category::create([
             'name' => 'Cloud Engineer',
         ]);
-        
+
         Category::create([
             'name' => 'Software Architect',
         ]);

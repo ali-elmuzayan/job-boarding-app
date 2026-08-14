@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Company;
 use App\Models\Job;
 use App\Models\User;
-use App\Models\Company;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -29,10 +29,9 @@ class DatabaseSeeder extends Seeder
 
         Company::factory()->count(10)->create();
 
-
-        // TODO: create Job Vacancies 
-        // TODO: create applications 
-        // TODO: create resumes 
+        // TODO: create Job Vacancies
+        // TODO: create applications
+        // TODO: create resumes
 
     }
 }
